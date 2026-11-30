@@ -47,7 +47,7 @@
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
-  /* Kontaktlenken i toppen: mono med samme sperring som logoen, og pilen fra ordbildet */
+  /* Hovedknappen («Ta en prat» i hero): mono med samme sperring som logoen */
   .knapp {
     display: inline-flex; align-items: center; gap: 0.6em;
     color: var(--krem);
@@ -74,7 +74,7 @@
   .topp { background: var(--marine); color: var(--krem); }
   .topp nav {
     display: flex; align-items: center; justify-content: space-between;
-    gap: 1rem;
+    flex-wrap: wrap; gap: 0.75rem 1rem;
     padding-top: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem); padding-bottom: clamp(1rem, 0.75rem + 1vw, 1.5rem);
   }
   .topp nav .logo { display: inline-block; }
@@ -82,9 +82,11 @@
   .meny { display: flex; align-items: center; gap: clamp(1rem, 0.5rem + 2vw, 2rem); list-style: none; margin: 0; padding: 0; }
   /* Versalhøyden på menyteksten sentreres mot ordbildet, som fyller nøyaktig versalhøyden i SVG-en */
   .meny li { display: flex; align-items: center; }
-  .meny a { display: block; line-height: 1; text-box: trim-both cap alphabetic; color: var(--krem); text-decoration: none; font-size: 0.9375rem; }
+  .meny a { display: block; line-height: 1; text-box: trim-both cap alphabetic; color: var(--krem); text-decoration: none; font-size: 0.9375rem; font-weight: 500; }
+  /* Større trykkflate (ca. 44 px) uten å endre oppsettet */
+  .meny a { padding: 0.875rem 0.5rem; margin: -0.875rem -0.5rem; }
   .meny a:hover { text-decoration: underline; }
-  .meny .ikon { display: block; color: var(--solv); }
+  .meny .ikon { display: block; color: var(--solv); padding: 0.75rem; margin: -0.75rem; }
   .meny .ikon:hover { color: var(--krem); }
   .meny svg { display: block; }
   html { scroll-behavior: smooth; }
@@ -121,8 +123,10 @@
     .rutenett li { padding: 1.75rem; border-radius: 1.5rem; }
   }
   @media (max-width: 30rem) {
-    .topp nav img { height: 1rem; }
+    .topp nav img { height: 0.875rem; }
+    .meny { gap: 1.25rem; }
     .meny a { font-size: 0.875rem; }
+    .meny-linkedin { display: none !important; }
     .knapp { font-size: 0.75rem; letter-spacing: 0.12em; }
   }
 
@@ -142,18 +146,21 @@
   footer a { color: var(--krem); }
   .bunninfo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.25rem; }
   .bunninfo a, .orgnr { white-space: nowrap; }
+  .bunninfo .ikon { display: block; align-self: center; color: var(--solv); padding: 0.75rem; margin: -0.75rem; }
+  .bunninfo .ikon:hover { color: var(--krem); }
+  .bunninfo svg { display: block; }
   .orgnr { color: var(--solv); font-size: 0.8125rem; }
 </style>
 </head>
 <body>
 
 <header class="topp">
-  <nav class="wrap">
+  <nav class="wrap" aria-label="Hovedmeny">
     <a class="logo" href="/" aria-label="Brisling – til forsiden"><img src="assets/logo-krem.svg" alt="Brisling" width="219" height="20"></a>
     <ul class="meny">
       <li><a href="#tjenester">Tjenester</a></li>
       <li><a href="#kontakt">Kontakt</a></li>
-      <li><a class="ikon" href="https://www.linkedin.com/company/brisling" aria-label="Brisling på LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+      <li class="meny-linkedin"><a class="ikon" href="https://www.linkedin.com/company/brisling" aria-label="Brisling på LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
     </ul>
   </nav>
   <div class="wrap hero">
@@ -207,6 +214,7 @@
     <a class="logo" href="/" aria-label="Brisling – til forsiden"><img src="assets/logo-krem.svg" alt="Brisling" width="175" height="16"></a>
     <div class="bunninfo">
       <a href="mailto:hei@brisling.no">hei@brisling.no</a>
+      <a class="ikon" href="https://www.linkedin.com/company/brisling" aria-label="Brisling på LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
       <span class="orgnr">Org.nr. 938 676 798</span>
     </div>
   </div>
