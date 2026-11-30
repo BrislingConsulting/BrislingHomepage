@@ -50,7 +50,6 @@
   /* Hovedknappen («Ta en prat» i hero): mono med samme sperring som logoen */
   .knapp {
     display: inline-flex; align-items: center; gap: 0.6em;
-    color: var(--krem);
     font: 500 0.8125rem/1 "IBM Plex Mono", monospace;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -84,7 +83,7 @@
   .meny li { display: flex; align-items: center; }
   .meny a { display: block; line-height: 1; text-box: trim-both cap alphabetic; color: var(--krem); text-decoration: none; font-size: 0.9375rem; font-weight: 500; }
   /* Større trykkflate (ca. 44 px) uten å endre oppsettet */
-  .meny a { padding: 0.875rem 0.5rem; margin: -0.875rem -0.5rem; }
+  .meny a { padding: 1.0625rem 0.5rem; margin: -1.0625rem -0.5rem; }
   .meny a:hover { text-decoration: underline; }
   .meny .ikon { display: block; color: var(--solv); padding: 0.75rem; margin: -0.75rem; }
   .meny .ikon:hover { color: var(--krem); }
@@ -93,7 +92,8 @@
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   .hero { padding-top: clamp(2.5rem, 1.5rem + 4vw, 5rem); padding-bottom: var(--rom); }
   .hero h1 { font-size: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem); line-height: 1.1; margin: 0 0 1.25rem; max-width: 18ch; }
-  .hero-etikett { color: var(--solv); font-size: 0.8125rem; margin: 0 0 1.25rem; }
+  .hero-etikett { color: var(--solv); font-size: 0.8125rem; margin: 0 0 1rem; }
+  .hero-etikett span { white-space: nowrap; }
   .hero .ingress { max-width: 34rem; margin: 0; }
   .hero .knapp { margin-top: 2rem; }
 
@@ -115,7 +115,7 @@
     border-radius: 1.75rem;
     padding: 2.25rem;
   }
-  .rutenett .etikett { display: block; margin-bottom: 0.75rem; }
+  .rutenett .etikett { display: block; margin-bottom: 0.75rem; color: var(--skjell-mork); }
   .rutenett h3 { font-size: 1.3125rem; line-height: 1.3; }
   .rutenett p { margin: 0.75rem 0 0; max-width: 30rem; }
   @media (max-width: 40rem) {
@@ -124,22 +124,31 @@
   }
   @media (max-width: 30rem) {
     .topp nav img { height: 0.875rem; }
+    footer img { height: 0.75rem; }
     .meny { gap: 1.25rem; }
     .meny a { font-size: 0.875rem; }
     .meny-linkedin { display: none !important; }
     .knapp { font-size: 0.75rem; letter-spacing: 0.12em; }
   }
 
+  @media (max-width: 22rem) {
+    .wrap { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .topp nav img { height: 0.75rem; }
+    .meny { gap: 1rem; }
+    .meny a { font-size: 0.8125rem; }
+  }
+
   /* Kontakt */
   .kontakt { background: var(--skjell-lys); }
   .kontakt h2 { margin-bottom: 1.25rem; }
-  .kontakt p { max-width: 40rem; margin: 0; }  .kontakt a { color: var(--marine); font-weight: 500; }
+  .kontakt p { max-width: 40rem; margin: 0; }
+  .kontakt a { color: var(--marine); font-weight: 500; }
 
   /* Bunn */
   footer { background: var(--marine); color: var(--krem); font-size: 0.9375rem; }
   footer .wrap {
     display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
-    padding-top: 2rem; padding-bottom: 2rem;
+    padding-top: clamp(2rem, 1.5rem + 1.5vw, 3rem); padding-bottom: clamp(2rem, 1.5rem + 1.5vw, 3rem);
   }
   footer .logo { display: inline-block; }
   footer img { height: 1rem; width: auto; display: block; }
@@ -149,7 +158,8 @@
   .bunninfo .ikon { display: block; align-self: center; color: var(--solv); padding: 0.75rem; margin: -0.75rem; }
   .bunninfo .ikon:hover { color: var(--krem); }
   .bunninfo svg { display: block; }
-  .orgnr { color: var(--solv); font-size: 0.8125rem; }
+  .bunninfo a:not(.ikon) { padding: 0.625rem 0; margin: -0.625rem 0; }
+  .orgnr { color: var(--solv); font: 400 0.75rem/1.5 "IBM Plex Mono", monospace; letter-spacing: 0.04em; }
 </style>
 </head>
 <body>
@@ -164,7 +174,7 @@
     </ul>
   </nav>
   <div class="wrap hero">
-    <p class="etikett hero-etikett">Datakvalitet · AI · Produktutvikling · Applikasjoner</p>
+    <p class="etikett hero-etikett"><span>Datakvalitet ·</span> <span>AI ·</span> <span>Produktutvikling ·</span> <span>Applikasjoner</span></p>
     <h1>Erfarne konsulenter i Stavanger</h1>
     <p class="ingress">Vi utvikler løsninger, rydder i dataene og bruker AI der det teller. Vi kommer fra bransjer der dataene må stemme før noe settes i drift.</p>
     <a class="knapp" href="mailto:hei@brisling.no">Ta en prat</a>
@@ -214,8 +224,8 @@
     <a class="logo" href="/" aria-label="Brisling – til forsiden"><img src="assets/logo-krem.svg" alt="Brisling" width="175" height="16"></a>
     <div class="bunninfo">
       <a href="mailto:hei@brisling.no">hei@brisling.no</a>
-      <a class="ikon" href="https://www.linkedin.com/company/brisling" aria-label="Brisling på LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
       <span class="orgnr">Org.nr. 938 676 798</span>
+      <a class="ikon" href="https://www.linkedin.com/company/brisling" aria-label="Brisling på LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
     </div>
   </div>
 </footer>
