@@ -7,6 +7,7 @@
 <meta name="description" content="Brisling Consulting AS – erfarne IT-konsulenter i Stavanger for energibransjen, olje og gass og offshore. Datakvalitet, dataplattformer, AI og maskinlæring, systemutvikling, integrasjoner, produktledelse og analyse.">
 <link rel="canonical" href="https://brisling.no/">
 <meta name="theme-color" content="#0F2740">
+<meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://brisling.no/">
 <meta property="og:site_name" content="Brisling Consulting AS">
@@ -91,7 +92,7 @@
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   .hero { padding-top: clamp(2.5rem, 1.5rem + 4vw, 5rem); padding-bottom: var(--rom); }
-  .hero h1 { font-size: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem); line-height: 1.1; margin: 0 0 1.25rem; max-width: 18ch; }
+  .hero h1 { font-size: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 1.25rem; max-width: 18ch; }
   .hero-etikett { color: var(--solv); font-size: 0.8125rem; margin: 0 0 1rem; }
   .hero-etikett span { white-space: nowrap; }
   .hero .ingress { max-width: 34rem; margin: 0; }
@@ -102,7 +103,7 @@
   section h2 { font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.25rem); line-height: 1.2; margin: 0 0 clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem); }
   .ingress { font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.3125rem); line-height: 1.5; max-width: 40rem; margin: 0 0 1.5rem; }
 
-  /* Tjenester: runde kort med samme kant og hjørner som kontaktknappen */
+  /* Tjenester: runde kort, hjørneradius 2 × knappens */
   .rutenett {
     list-style: none; padding: 0; margin: 0;
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -123,6 +124,9 @@
     .rutenett li { padding: 1.75rem; border-radius: 1.5rem; }
   }
   @media (max-width: 30rem) {
+    .rutenett li { padding: 1.5rem; }
+  }
+  @media (max-width: 30rem) {
     .topp nav img { height: 0.875rem; }
     .meny { gap: 1.25rem; }
     .meny a { font-size: 0.875rem; }
@@ -140,7 +144,7 @@
   /* Kontakt */
   .kontakt { background: var(--skjell-lys); }
   .kontakt h2 { margin-bottom: 1.25rem; }
-  .kontakt p { max-width: 40rem; margin: 0; }
+  .kontakt p { max-width: 36rem; margin: 0; }
   .kontakt a { color: var(--marine); font-weight: 500; }
 
   /* Bunn */
@@ -156,6 +160,9 @@
   .bunninfo a, .orgnr { white-space: nowrap; }
   .bunninfo .ikon { display: block; align-self: center; color: var(--solv); padding: 0.75rem; margin: -0.75rem; }
   .bunninfo .ikon:hover { color: var(--krem); }
+  .meny .ikon, .bunninfo .ikon { transition: color 0.15s; }
+  @media (prefers-reduced-motion: reduce) { .meny .ikon, .bunninfo .ikon { transition: none; } }
+  ::selection { background: var(--skjell-lys); color: var(--marine); }
   .bunninfo svg { display: block; }
   .bunninfo a:not(.ikon) { padding: 0.625rem 0; margin: -0.625rem 0; }
   /* Mobil: footer-logoen mindre enn topplogoen; på 320 px står e-post og ikon på første linje og org.nr. under */
