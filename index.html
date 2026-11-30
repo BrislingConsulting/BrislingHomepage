@@ -128,9 +128,9 @@
   footer .logo { display: inline-block; }
   footer img { height: 1rem; width: auto; display: block; }
   footer a { color: var(--krem); }
-  .bunninfo { display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; }
-  .orgnr { color: var(--solv); font-size: 0.8125rem; white-space: nowrap; }
-  @media (max-width: 420px) { .bunninfo { align-items: flex-start; } }
+  .bunninfo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.25rem; }
+  .bunninfo a, .orgnr { white-space: nowrap; }
+  .orgnr { color: var(--solv); font-size: 0.8125rem; }
 </style>
 </head>
 <body>
