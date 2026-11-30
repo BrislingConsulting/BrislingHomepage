@@ -80,7 +80,9 @@
   .topp nav .logo { display: inline-block; }
   .topp nav img { height: 1.25rem; width: auto; display: block; }
   .meny { display: flex; align-items: center; gap: clamp(1rem, 0.5rem + 2vw, 2rem); list-style: none; margin: 0; padding: 0; }
-  .meny a { color: var(--krem); text-decoration: none; font-size: 0.9375rem; }
+  /* Versalhøyden på menyteksten sentreres mot ordbildet, som fyller nøyaktig versalhøyden i SVG-en */
+  .meny li { display: flex; align-items: center; }
+  .meny a { display: block; line-height: 1; text-box: trim-both cap alphabetic; color: var(--krem); text-decoration: none; font-size: 0.9375rem; }
   .meny a:hover { text-decoration: underline; }
   .meny .ikon { display: block; color: var(--solv); }
   .meny .ikon:hover { color: var(--krem); }
