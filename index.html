@@ -128,9 +128,9 @@
   footer .logo { display: inline-block; }
   footer img { height: 1rem; width: auto; display: block; }
   footer a { color: var(--krem); }
-  .samlet { white-space: nowrap; }
-  .orgnr { color: var(--solv); font-size: 0.8125rem; margin-left: 0.75rem; }
-  @media (max-width: 420px) { .orgnr { display: block; margin-left: 0; margin-top: 0.25rem; } }
+  .bunninfo { display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; }
+  .orgnr { color: var(--solv); font-size: 0.8125rem; white-space: nowrap; }
+  @media (max-width: 420px) { .bunninfo { align-items: flex-start; } }
 </style>
 </head>
 <body>
@@ -187,7 +187,10 @@
 <footer>
   <div class="wrap">
     <a class="logo" href="/" aria-label="Brisling – til forsiden"><img src="assets/logo-krem.svg" alt="Brisling" width="175" height="16"></a>
-    <span>Brisling Consulting AS <span class="samlet">· <a href="mailto:hei@brisling.no">hei@brisling.no</a></span> <span class="samlet orgnr">Org.nr. 938 676 798</span></span>
+    <div class="bunninfo">
+      <a href="mailto:hei@brisling.no">hei@brisling.no</a>
+      <span class="orgnr">Org.nr. 938 676 798</span>
+    </div>
   </div>
 </footer>
 
