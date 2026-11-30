@@ -158,9 +158,9 @@
   .bunninfo .ikon:hover { color: var(--krem); }
   .bunninfo svg { display: block; }
   .bunninfo a:not(.ikon) { padding: 0.625rem 0; margin: -0.625rem 0; }
-  /* Mobil: footer-logoen mindre enn topplogoen; på 320 px får e-post, org.nr. og ikon plass på én linje */
+  /* Mobil: footer-logoen mindre enn topplogoen; på 320 px står e-post og ikon på første linje og org.nr. under */
   @media (max-width: 30rem) { footer img { height: 0.75rem; } }
-  @media (max-width: 22rem) { .bunninfo { column-gap: 0.75rem; } }
+  @media (max-width: 22rem) { .orgnr { order: 3; flex-basis: 100%; } }
   .orgnr { color: var(--solv); font: 400 0.75rem/1.5 "IBM Plex Mono", monospace; letter-spacing: 0.04em; }
 </style>
 </head>
