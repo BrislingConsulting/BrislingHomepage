@@ -57,13 +57,13 @@
     text-decoration: none;
     white-space: nowrap;
     padding: 0.8125rem 1.5rem;
-    border: 1px solid var(--skjell);
+    border: 2px solid var(--skjell-mork);
     border-radius: 0.875rem;
     background: var(--skjell);
     color: var(--marine);
-    transition: background 0.15s, color 0.15s;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
   }
-  .knapp:hover { background: var(--marine); color: var(--skjell); }
+  .knapp:hover { background: var(--marine); color: var(--skjell); border-color: var(--skjell); }
   @media (prefers-reduced-motion: reduce) { .knapp { transition: none; } }
   a { text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
   a:not(.knapp):hover { text-decoration-thickness: 2px; }
@@ -112,7 +112,7 @@
   .rutenett li {
     position: relative;
     background: #FBF9F5;
-    border: 1px solid var(--skjell-mork);
+    border: 2px solid var(--skjell-mork);
     border-radius: 1.75rem;
     padding: 2.25rem;
   }
@@ -140,7 +140,7 @@
   }
 
   /* Kontakt */
-  .kontakt { background: var(--skjell-lys); border-top: 1px solid var(--skjell-mork); }
+  .kontakt { background: var(--skjell-lys); border-top: 2px solid var(--skjell-mork); }
   .kontakt h2 { margin-bottom: 1.25rem; }
   .kontakt p { max-width: 36rem; margin: 0; }
   .kontakt a { color: var(--marine); font-weight: 500; }
