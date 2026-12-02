@@ -177,11 +177,6 @@
   }
   @media (prefers-reduced-motion: reduce) { .meny-knapp span, .js .meny, .js .topp.meny-aapen .meny { transition: none; } }
 
-  /* Melding under «Ta en prat» når ingen e-postapp åpner seg */
-  .epost-status { margin: 0.875rem 0 0; font-size: 0.9375rem; color: var(--krem); min-height: 1.5em; }
-  .epost-status:empty { min-height: 0; margin: 0; }
-  .epost-status strong { font-weight: 500; user-select: all; }
-
   /* Kontakt */
   .kontakt { flex: 1; background: var(--skjell-lys); }
   .kontakt h2 { margin-bottom: 1.25rem; }
@@ -230,8 +225,7 @@
     <p class="etikett hero-etikett"><span>Datakvalitet ·</span> <span>AI ·</span> <span>Produktutvikling ·</span> <span>Applikasjoner</span></p>
     <h1>Erfarne konsulenter i Stavanger</h1>
     <p class="ingress">Vi utvikler løsninger, rydder i dataene og bruker AI der det teller. Vi kommer fra bransjer der dataene må stemme før noe settes i drift.</p>
-    <a class="knapp" id="ta-en-prat" href="mailto:hei@brisling.no?subject=Ta%20en%20prat">Ta en prat</a>
-    <p class="epost-status" id="epost-status" role="status" aria-live="polite"></p>
+    <a class="knapp" href="#kontakt">Ta en prat</a>
   </div>
 </header>
 
@@ -305,33 +299,6 @@
   });
   var lytt = function () { if (!mobil.matches) settMeny(false); };
   if (mobil.addEventListener) mobil.addEventListener('change', lytt); else mobil.addListener(lytt);
-
-  /* «Ta en prat»: mailto gjør ingenting uten e-postapp, så kopier adressen og si fra */
-  var adresse = 'hei@brisling.no';
-  var prat = document.getElementById('ta-en-prat');
-  var status = document.getElementById('epost-status');
-  var skjul;
-  prat.addEventListener('click', function () {
-    var forlatt = false, kopiert = false;
-    var merk = function () { forlatt = true; };
-    window.addEventListener('blur', merk);
-    document.addEventListener('visibilitychange', merk);
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(adresse).then(function () { kopiert = true; }, function () {});
-      }
-    } catch (e) {}
-    setTimeout(function () {
-      window.removeEventListener('blur', merk);
-      document.removeEventListener('visibilitychange', merk);
-      if (forlatt || !document.hasFocus()) return;
-      status.innerHTML = kopiert
-        ? 'Åpnet ikke e-postprogrammet? Adressen <strong>' + adresse + '</strong> er kopiert.'
-        : 'Åpnet ikke e-postprogrammet? Skriv til <strong>' + adresse + '</strong>.';
-      clearTimeout(skjul);
-      skjul = setTimeout(function () { status.textContent = ''; }, 10000);
-    }, 1200);
-  });
 })();
 </script>
 
